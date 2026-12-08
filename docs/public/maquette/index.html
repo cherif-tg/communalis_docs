@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Communalis Maquette v3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poiret+One&family=Syne+Mono&family=Ubuntu:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Polices : Google Fonts en ligne ; sinon, copies locales du dépôt (docs/public/fonts) pour le hors-ligne. */
+@font-face{font-family:"Poiret One L";src:url(/fonts/PoiretOne-Regular.ttf)}
+@font-face{font-family:"Syne Mono L";src:url(/fonts/SyneMono-Regular.ttf)}
+@font-face{font-family:"Anton L";src:url(/fonts/Anton-Regular.ttf)}
+@font-face{font-family:"Ubuntu L";src:url(/fonts/Ubuntu-Regular.ttf);font-weight:400}
+@font-face{font-family:"Ubuntu L";src:url(/fonts/Ubuntu-Bold.ttf);font-weight:700}
+/* Identité : document « Synthèse Communalis » et affiche du Bootcamp. Voir docs/brand/tokens.css */
+:root{
+ --bg:#F3E9C6;--cream:#FBF6E6;--y:#F2CC2F;--y2:#F8E39A;--k:#15140F;--r:#B3261E;--m:#9E1F7A;--g:#8B8576;--paper:#FFFCF3;--meta:#5C5647;
+ --fd:"Poiret One","Poiret One L","Century Gothic",Futura,sans-serif;
+ --fh:Anton,"Anton L","Bebas Neue",Impact,"Arial Narrow",sans-serif;
+ --fm:"Syne Mono","Syne Mono L",ui-monospace,"Courier New",monospace;
+ --ft:Ubuntu,"Ubuntu L","Segoe UI",system-ui,sans-serif;
+ --ease:cubic-bezier(.2,.8,.2,1);--snap:cubic-bezier(.7,0,.2,1)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.06;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body{background:var(--bg);color:var(--k);font:16px/1.55 var(--ft);-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--k);outline-offset:3px}
+.mono{font-family:var(--fm);letter-spacing:.06em}
+.ring{display:block}
+.ring.spin{animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- bandeau défilant ---------- */
+.ticker{background:var(--k);color:var(--y);overflow:hidden;white-space:nowrap;font:12px/1 var(--fm);letter-spacing:.18em;padding:8px 0}
+.ticker span{display:inline-block;animation:tick 70s linear infinite}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---------- en-tête ---------- */
+.head{display:flex;align-items:center;gap:18px;padding:14px 24px;border-bottom:2px solid var(--k);flex-wrap:wrap}
+.wm{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.wm svg{width:38px;height:38px}
+.wm b{font:400 28px/1 var(--fd);letter-spacing:.14em}
+.stamp-s{font:11px/1 var(--fm);letter-spacing:.12em;color:var(--r);border:1.5px solid var(--r);padding:5px 8px;transform:rotate(-2deg)}
+.tabs{margin-left:auto;display:flex;gap:0;flex-wrap:wrap}
+.tabs button{background:none;border:0;padding:8px 14px;font:13px/1 var(--fm);letter-spacing:.1em;position:relative}
+.tabs button::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:3px;background:var(--k);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--snap)}
+.tabs button:hover::after{transform:scaleX(.35)}
+.tabs button[aria-selected=true]::after{transform:scaleX(1)}
+.tabs i{font-style:normal;color:var(--g);margin-right:6px}
+.view{display:none}
+.view.on{display:block;animation:rise .5s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.lede{padding:18px 24px 0;max-width:980px;font-size:14px}
+.lede b{font-weight:700}
+
+/* ========== VUE 1 : application ========== */
+.app{display:grid;grid-template-columns:250px minmax(0,1fr) 320px;grid-template-rows:minmax(0,1fr);margin:18px 24px 28px;border:2px solid var(--k);min-height:640px;height:calc(100vh - 230px);max-height:860px;background:var(--cream)}
+.rail{background:var(--k);color:var(--y);display:flex;flex-direction:column;padding:20px 0}
+.rail .wm{padding:0 20px 22px;border-bottom:1px solid #333}
+.rail .wm svg{width:34px;height:34px;color:var(--y)}
+.rail .wm b{font-size:22px}
+.rl{font:11px/1 var(--fm);letter-spacing:.18em;color:var(--g);padding:22px 20px 8px}
+.nv{display:flex;gap:12px;align-items:baseline;background:none;border:0;color:var(--y);text-align:left;padding:9px 20px;font:14px/1.2 var(--fm);letter-spacing:.08em;position:relative;transition:padding .25s var(--ease)}
+.nv small{color:var(--g)}
+.nv:hover{padding-left:26px}
+.nv[aria-current=true]::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:4px;background:var(--y)}
+.sc{display:grid;grid-template-columns:46px 1fr;align-items:center;background:none;border:0;color:var(--y);text-align:left;padding:7px 20px;font-size:14px;transition:background .2s,color .2s}
+.sc code{font:11px/1 var(--fm);border:1px solid currentColor;padding:4px 0;text-align:center;width:38px}
+.sc:hover{background:#1c1c1c}
+.sc[aria-pressed=true]{background:var(--y);color:var(--k)}
+.rail .sp{flex:1}
+.live{display:flex;gap:10px;align-items:center;padding:0 20px;font:11px/1.4 var(--fm);letter-spacing:.1em;color:var(--g)}
+.live i{width:8px;height:8px;background:var(--y);animation:blink 1.6s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.main{display:flex;flex-direction:column;min-width:0;min-height:0;border-right:2px solid var(--k)}
+.strip{display:flex;align-items:center;gap:16px;padding:12px 26px;border-bottom:2px solid var(--k);font:12px/1 var(--fm);letter-spacing:.12em;flex-wrap:wrap}
+.strip b{font-weight:400;background:var(--k);color:var(--y);padding:5px 8px}
+.strip .lang{margin-left:auto;display:flex;gap:6px}
+.strip .lang span{border:1px solid var(--k);padding:4px 7px}
+.strip .lang span.off{color:var(--g);border-color:var(--g)}
+.stream{flex:1;overflow:auto;padding:30px 34px 20px;scroll-behavior:smooth}
+.empty h1{font:400 clamp(40px,5.2vw,78px)/1.02 var(--fd);margin:6px 0 4px;letter-spacing:.01em}
+.empty h1 em{font:normal clamp(40px,5.2vw,78px)/1 var(--fh);font-style:italic;font-synthesis:style;letter-spacing:0;text-transform:uppercase}
+.empty p{max-width:560px;margin:14px 0 26px}
+.qlist{list-style:none;margin:0;padding:0;border-top:2px solid var(--k)}
+.qlist button{width:100%;display:grid;grid-template-columns:56px 1fr auto 30px;gap:12px;align-items:center;background:none;border:0;border-bottom:1px solid var(--k);padding:15px 4px;text-align:left;position:relative;isolation:isolate;transition:color .3s}
+.qlist button::before{content:"";position:absolute;inset:0;background:var(--k);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--snap);z-index:-1}
+.qlist button:hover{color:var(--y)}
+.qlist button:hover::before{transform:scaleX(1)}
+.qlist .n{font:13px/1 var(--fm)}
+.qlist .t{font:22px/1.2 var(--fh);letter-spacing:.01em}
+.qlist .s{font:11px/1 var(--fm);letter-spacing:.12em;border:1px solid currentColor;padding:4px 6px}
+.qlist .ar{font:22px/1 var(--fm);transition:transform .3s var(--ease)}
+.qlist button:hover .ar{transform:translateX(6px)}
+.qlist li{animation:rise .5s var(--ease) both}
+
+.turn{padding:6px 0 26px;border-bottom:1px solid var(--k);margin-bottom:24px;animation:rise .45s var(--ease)}
+.turn:last-child{border-bottom:0}
+.qlab{font:11px/1 var(--fm);letter-spacing:.16em;color:var(--g)}
+.q{font:clamp(24px,2.6vw,34px)/1.1 var(--fh);font-style:italic;font-synthesis:style;margin:6px 0 16px}
+.trace{font:12px/1.8 var(--fm);letter-spacing:.04em;margin:0 0 14px;padding:10px 14px;border-left:4px solid var(--y);background:color-mix(in srgb,var(--y2) 55%,var(--cream))}
+.trace div{opacity:0;animation:type .25s steps(12) forwards}
+@keyframes type{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+.cur{display:inline-block;width:.6em;height:1em;background:var(--k);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+.ans{font-size:17px;max-width:680px;animation:rise .4s var(--ease)}
+.ans sup{font:700 11px/1 var(--fm);color:var(--r);margin-left:2px}
+.ans sup button{background:none;border:0;color:inherit;font:inherit;padding:0 1px;border-bottom:1px solid var(--r)}
+.acts{display:flex;gap:18px;margin-top:14px;font:11px/1 var(--fm);letter-spacing:.14em}
+.acts button{background:none;border:0;padding:4px 0;border-bottom:1px solid transparent;transition:border-color .2s}
+.acts button:hover{border-color:var(--k)}
+.acts button.on{background:var(--k);color:var(--y);padding:4px 7px}
+.refus{display:inline-block;border:3px solid var(--r);color:var(--r);padding:10px 16px 8px;margin:4px 0 12px;transform:rotate(-2.5deg);animation:stamp .45s var(--snap) both}
+.refus b{display:block;font:26px/1 var(--fh);letter-spacing:.04em;text-transform:uppercase}
+.refus span{font:11px/1.4 var(--fm);letter-spacing:.12em}
+@keyframes stamp{0%{opacity:0;transform:rotate(-8deg) scale(1.6)}60%{opacity:1;transform:rotate(-2deg) scale(.96)}100%{transform:rotate(-2.5deg) scale(1)}}
+
+.ask{display:grid;grid-template-columns:auto 1fr auto;align-items:center;border-top:2px solid var(--k)}
+.ask label{font:12px/1 var(--fm);letter-spacing:.12em;padding:0 0 0 26px}
+.ask input{border:0;background:transparent;padding:20px 14px;font-size:17px;outline:0;min-width:0}
+.ask input::placeholder{color:#8B8576}
+.ask .go{height:100%;min-height:62px;border:0;border-left:2px solid var(--k);background:var(--k);color:var(--y);padding:0 26px;font:13px/1 var(--fm);letter-spacing:.14em;transition:background .2s,color .2s}
+.ask .go:hover{background:var(--y);color:var(--k)}
+
+.notes{min-height:0;overflow:auto;padding:22px 22px 18px;display:flex;flex-direction:column}
+.notes h2{font:11px/1 var(--fm);letter-spacing:.2em;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--k)}
+.note{display:grid;grid-template-columns:36px 1fr;gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--k);animation:slide .45s var(--ease) both}
+@keyframes slide{from{opacity:0;transform:translateX(18px)}}
+.note .nb{font:28px/1 var(--fh);color:var(--r)}
+.note b{font-weight:700;font-size:14px}
+.note p{grid-column:2;margin:2px 0 0;font-size:13.5px}
+.note .meta{grid-column:2;font:10.5px/1.6 var(--fm);letter-spacing:.08em;color:var(--meta)}
+.note.hl{background:var(--k);color:var(--y);margin:0 -10px;padding:12px 10px}
+.note.hl .meta{color:var(--y2)}
+.bar{grid-column:2;height:5px;background:rgba(0,0,0,.12);margin-top:4px}
+.bar i{display:block;height:100%;width:0;background:var(--k);transition:width .9s var(--snap)}
+.note.hl .bar i{background:var(--y)}
+.blank{font-size:13.5px;color:var(--meta)}
+.guar{margin-top:auto;padding-top:18px;font:11px/1.9 var(--fm);letter-spacing:.06em}
+.guar div{display:flex;gap:10px}
+.guar div::before{content:"—"}
+
+/* ========== VUE 2 : dans les solutions ========== */
+.v2{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0;margin:18px 24px 28px;border:2px solid var(--k)}
+.hosts{display:flex;border-bottom:2px solid var(--k);grid-column:1/-1;flex-wrap:wrap}
+.hosts button{flex:1;min-width:140px;background:none;border:0;border-right:1px solid var(--k);padding:14px 16px;text-align:left;transition:background .25s}
+.hosts button:last-child{border-right:0}
+.hosts button small{display:block;font:11px/1 var(--fm);letter-spacing:.14em;color:var(--meta);margin-bottom:6px}
+.hosts button span{font:20px/1 var(--fh)}
+.hosts button[aria-pressed=true]{background:var(--k);color:var(--y)}
+.hosts button[aria-pressed=true] small{color:var(--g)}
+.hostwrap{background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(0,0,0,.05) 10px 11px);padding:28px;border-right:2px solid var(--k);display:grid;place-items:center}
+.host{position:relative;width:min(100%,760px);height:560px;background:#F4F3EF;color:#2B2B2B;border:1px solid #CFCCC2;overflow:hidden;font-family:system-ui,sans-serif;box-shadow:8px 8px 0 var(--k)}
+.host .hb{display:flex;align-items:center;gap:10px;padding:14px 18px;background:#fff;border-bottom:1px solid #DDD9CE}
+.host .hb .lg{width:26px;height:26px;border-radius:6px;background:#B8B4A8}
+.host .hb b{font-size:16px}
+.host .hb span{color:#8A867B;font-size:13px}
+.host .hb nav{margin-left:auto;display:flex;gap:14px;color:#8A867B;font-size:13px}
+.hgrid{padding:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.hgrid .t{background:#fff;border:1px solid #E1DED5;border-radius:8px;padding:14px}
+.hgrid .t h4{margin:0 0 6px;font-size:12px;color:#8A867B;font-weight:500}
+.hgrid .t div{font-size:24px;font-weight:700}
+.hgrid .wide{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}
+.hgrid .ph{grid-column:1/-1;height:120px;border-radius:8px;background:repeating-linear-gradient(90deg,#ECEAE3 0 18px,#E5E2DA 18px 36px)}
+.hnote{position:absolute;left:18px;bottom:14px;font:11px/1 var(--fm);color:#8A867B;letter-spacing:.08em}
+.fab{position:absolute;right:22px;bottom:22px;width:64px;height:64px;border-radius:50%;background:var(--y);border:2px solid var(--k);display:grid;place-items:center;padding:0;transition:transform .3s var(--ease);z-index:3}
+.fab svg{width:38px;height:38px;color:var(--k)}
+.fab:hover{transform:scale(1.08)}
+.fab:active{transform:scale(.94)}
+.fab::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--k);opacity:0;animation:halo 3.2s var(--ease) infinite}
+@keyframes halo{0%{opacity:.6;transform:scale(.85)}70%,100%{opacity:0;transform:scale(1.25)}}
+.fab[aria-expanded=true]::after{animation:none}
+.nudge{position:absolute;right:98px;bottom:38px;background:var(--k);color:var(--y);font:12px/1 var(--fm);letter-spacing:.1em;padding:9px 12px;white-space:nowrap;animation:nudge 7s var(--ease) 1.2s both;z-index:2}
+@keyframes nudge{0%{opacity:0;transform:translateX(16px)}6%,82%{opacity:1;transform:none}100%{opacity:0;transform:translateX(16px)}}
+.panel{position:absolute;right:22px;bottom:100px;width:min(372px,calc(100% - 44px));height:min(430px,calc(100% - 130px));background:var(--cream);border:2px solid var(--k);display:flex;flex-direction:column;z-index:3;clip-path:circle(150% at 100% 100%);transition:clip-path .5s var(--snap);font-family:var(--ft);color:var(--k)}
+.panel[hidden]{display:flex;clip-path:circle(0% at 92% 112%);pointer-events:none;visibility:hidden;transition:clip-path .35s var(--snap),visibility 0s .35s}
+.pt{display:flex;align-items:center;gap:10px;background:var(--k);color:var(--y);padding:11px 14px}
+.pt svg{width:24px;height:24px;color:var(--y)}
+.pt b{font:400 18px/1 var(--fd);letter-spacing:.12em}
+.pt small{display:block;font:10px/1.3 var(--fm);letter-spacing:.12em;color:var(--g);margin-top:3px}
+.pt .x{margin-left:auto;background:none;border:1px solid var(--y);color:var(--y);width:28px;height:28px;font:14px/1 var(--fm)}
+.pstream{flex:1;overflow:auto;padding:14px 16px}
+.pstream .turn{padding:2px 0 14px;margin-bottom:12px}
+.pstream .q{font-size:20px;margin:4px 0 8px}
+.pstream .ans{font-size:14.5px}
+.pstream .trace{font-size:11px;padding:6px 10px;margin-bottom:8px}
+.pstream .refus b{font-size:19px}
+.hello{font-size:14.5px;border-left:4px solid var(--k);padding-left:10px;margin-bottom:12px}
+.chips{display:flex;flex-direction:column;border-top:1px solid var(--k)}
+.chips button{background:none;border:0;border-bottom:1px solid var(--k);text-align:left;padding:9px 16px;font:14px/1.2 var(--ft);display:flex;justify-content:space-between;transition:background .2s,color .2s}
+.chips button:hover{background:var(--k);color:var(--y)}
+.chips button::after{content:"→";font-family:var(--fm)}
+.panel .ask label{display:none}
+.panel .ask{grid-template-columns:1fr auto}
+.panel .ask input{padding:13px 14px;font-size:14.5px}
+.panel .ask .go{min-height:48px;padding:0 16px;font-size:11px}
+.how{padding:22px}
+.how h2{font:11px/1 var(--fm);letter-spacing:.2em;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--k)}
+.how ol{list-style:none;margin:0;padding:0;counter-reset:h}
+.how li{counter-increment:h;display:grid;grid-template-columns:40px 1fr;padding:12px 0;border-bottom:1px solid var(--k);font-size:14px}
+.how li::before{content:"0" counter(h);font:24px/1 var(--fh)}
+.how li b{font:16px/1.2 var(--fh);letter-spacing:.02em;display:block;margin-bottom:2px;font-weight:400}
+pre.code{background:var(--k);color:var(--y);font:12px/1.65 var(--fm);padding:14px;margin:16px 0 10px;overflow:auto}
+pre.code em{font-style:normal;color:var(--g)}
+.small{font-size:13px}
+
+/* ========== VUE 3 : agent ========== */
+.v3{margin:18px 24px 28px;border:2px solid var(--k);display:grid;grid-template-columns:280px minmax(0,1fr) 360px}
+.col{padding:22px;border-right:2px solid var(--k);min-width:0}
+.col:last-child{border-right:0}
+.col h2{font:11px/1 var(--fm);letter-spacing:.2em;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--k)}
+.tool{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:10px 0;border-bottom:1px solid var(--k);transition:background .25s,padding .25s var(--ease)}
+.tool code{font:12.5px/1.2 var(--fm);letter-spacing:.02em}
+.tool small{grid-column:1/-1;font-size:12.5px;color:var(--meta)}
+.md{font:10px/1 var(--fm);letter-spacing:.12em;border:1px solid var(--k);padding:3px 5px;align-self:start}
+.md.w{border-color:var(--r);color:var(--r)}
+.tool.live{background:var(--k);color:var(--y);padding-left:10px;padding-right:10px}
+.tool.live small{color:var(--y2)}.tool.live .md{border-color:var(--y)}.tool.live .md.w{background:var(--m);border-color:var(--m);color:#fff}
+.goal{width:100%;border:2px solid var(--k);background:var(--paper);padding:14px;font:20px/1.25 var(--fh);font-style:italic;font-synthesis:style;resize:none}
+.row{display:flex;gap:0;margin:10px 0 16px}
+.btn{border:2px solid var(--k);background:var(--k);color:var(--y);padding:12px 20px;font:12px/1 var(--fm);letter-spacing:.14em;transition:background .2s,color .2s}
+.btn:hover{background:var(--y);color:var(--k)}
+.btn.alt{background:transparent;color:var(--k);border-left:0}
+.btn.alt:hover{background:var(--k);color:var(--y)}
+.btn:disabled{opacity:.45;cursor:default}
+.term{background:var(--k);color:var(--y);font:12.5px/1.7 var(--fm);padding:16px 18px;min-height:280px}
+.term .l{opacity:0;animation:type .35s steps(18) forwards;white-space:pre-wrap}
+.term .dim{color:var(--g)}
+.term .ok::before{content:"[ok] ";color:var(--y2)}
+.term .run::before{content:"[..] ";color:var(--m)}
+.term .no::before{content:"[non] ";color:#ff6b5e}
+.confirm{border:2px solid var(--m);margin:10px 0;padding:12px;color:var(--y)}
+.confirm p{margin:0 0 10px}
+.confirm button{background:var(--y);color:var(--k);border:0;padding:8px 14px;font:11px/1 var(--fm);letter-spacing:.12em;margin-right:8px}
+.confirm button.n{background:transparent;color:var(--y);border:1px solid var(--y)}
+.map{display:block;width:100%;border:2px solid var(--k);background:var(--cream)}
+.pin{transform-box:fill-box;transform-origin:50% 100%;animation:drop .6s var(--snap) both}
+@keyframes drop{from{opacity:0;transform:translateY(-30px)}}
+.me{transform-box:fill-box;transform-origin:center;animation:halo2 2.2s ease-out infinite}
+@keyframes halo2{0%{opacity:.8;transform:scale(.5)}100%{opacity:0;transform:scale(2.6)}}
+.cap{font:10.5px/1.5 var(--fm);letter-spacing:.08em;color:var(--meta);margin:6px 0 14px}
+.res{font-size:15px;animation:rise .4s var(--ease)}
+.res sup{font:700 11px/1 var(--fm);color:var(--r)}
+.sheet{position:relative;margin:18px 6px 6px;background:var(--paper);border:2px solid var(--k);padding:16px 16px 14px;transform:rotate(-1.5deg);animation:sheet .6s var(--snap) both;box-shadow:6px 6px 0 var(--k)}
+.sheet::after{content:"";position:absolute;right:-2px;top:-2px;border-style:solid;border-width:0 22px 22px 0;border-color:var(--bg) var(--bg) var(--k) var(--k)}
+@keyframes sheet{from{opacity:0;transform:translateY(24px) rotate(4deg)}}
+.sheet h4{margin:0;font:22px/1 var(--fh)}
+.sheet .meta{font:10.5px/1.5 var(--fm);letter-spacing:.08em;margin:4px 0 10px}
+.sheet .ln{height:6px;background:rgba(0,0,0,.14);margin:6px 0}
+.cmp{margin:0 24px 28px;border:2px solid var(--k)}
+.cmp table{width:100%;border-collapse:collapse;font-size:14px}
+.cmp th,.cmp td{border-bottom:1px solid var(--k);padding:12px 16px;text-align:left;vertical-align:top}
+.cmp tr:last-child td,.cmp tr:last-child th{border-bottom:0}
+.cmp thead th{font:22px/1 var(--fh);font-weight:400;border-bottom:2px solid var(--k)}
+.cmp tbody th{font:11px/1.4 var(--fm);letter-spacing:.14em;width:140px;font-weight:400}
+.cmp td:nth-child(3){background:var(--k);color:var(--y)}
+.cmp thead th:nth-child(3){background:var(--k);color:var(--y)}
+
+/* ========== VUE 4 : marque ========== */
+.br{margin:18px 24px 28px;display:grid;grid-template-columns:repeat(12,1fr);border:2px solid var(--k)}
+.bc{padding:24px;border-right:2px solid var(--k);border-bottom:2px solid var(--k);min-width:0}
+.bc h2{font:11px/1 var(--fm);letter-spacing:.2em;margin:0 0 16px}
+.s4{grid-column:span 4}.s6{grid-column:span 6}.s8{grid-column:span 8}.s12{grid-column:span 12;border-right:0}
+.bigmark{display:grid;place-items:center;min-height:300px}
+.bigmark svg{width:190px;height:190px}
+.inv{background:var(--k);color:var(--y)}
+.inv h2{color:var(--g)}
+.logotype{display:flex;align-items:center;gap:4px;font:clamp(56px,8.4vw,128px)/1 var(--fh);font-style:italic;font-synthesis:style;letter-spacing:-.01em;white-space:nowrap;overflow:hidden}
+.logotype svg{width:.86em;height:.86em;flex:none;transform:skewX(-6deg)}
+.lockup{display:flex;align-items:center;gap:16px;margin-top:22px}
+.lockup svg{width:54px;height:54px}
+.lockup b{font:400 44px/1 var(--fd);letter-spacing:.14em;display:block}
+.lockup span{font:11px/1 var(--fm);letter-spacing:.24em}
+.sw{display:grid;grid-template-columns:repeat(7,1fr);border-top:2px solid var(--k)}
+.sw div{min-height:150px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;border-right:1px solid var(--k);font:11px/1.5 var(--fm);letter-spacing:.06em}
+.sw div:last-child{border-right:0}
+.sw b{font:20px/1.1 var(--fh);font-weight:400;letter-spacing:.02em}
+.spec{display:grid;grid-template-columns:150px 1fr;align-items:baseline;border-bottom:1px solid var(--k);padding:12px 0}
+.spec:last-child{border-bottom:0}
+.spec small{font:11px/1.5 var(--fm);letter-spacing:.12em}
+.motion{display:flex;gap:26px;align-items:center;flex-wrap:wrap;margin:6px 0 16px}
+.motion figure{margin:0;text-align:center;font:10.5px/1.4 var(--fm);letter-spacing:.1em}
+.motion .box{width:64px;height:64px;display:grid;place-items:center;border:2px solid var(--k);margin:0 auto 8px}
+.motion .box svg{width:36px;height:36px}
+.m-sweep{position:relative;overflow:hidden}
+.m-sweep::before{content:"";position:absolute;inset:0;background:var(--k);animation:sweep 2.4s var(--snap) infinite;transform-origin:left}
+@keyframes sweep{0%,15%{transform:scaleX(0)}45%,65%{transform:scaleX(1)}95%,100%{transform:scaleX(0);transform-origin:right}}
+.m-stamp span{font:14px/1 var(--fh);color:var(--r);border:2px solid var(--r);padding:4px 6px;animation:stamp 2.4s var(--snap) infinite}
+.list{margin:0;padding:0;list-style:none}
+.list li{padding:8px 0;border-bottom:1px solid currentColor;font-size:14px}
+.list li:last-child{border-bottom:0}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 24px 26px;font:11px/1.5 var(--fm);letter-spacing:.08em;border-top:2px solid var(--k)}
+
+/* ---------- responsive ---------- */
+@media(max-width:1100px){
+ .app{grid-template-columns:1fr;height:auto;max-height:none}
+ .rail{flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px 0}
+ .rail .wm{border:0;padding:0 16px}
+ .rail .rl,.rail .sp,.live,.nv{display:none}
+ .rail #scopes{display:flex;overflow:auto}
+ .sc{grid-template-columns:auto;padding:8px 10px}
+ .sc span{display:none}
+ .main{border-right:0;min-height:560px}
+ .notes{border-top:2px solid var(--k)}
+ .v2,.v3{grid-template-columns:1fr}
+ .hostwrap,.col{border-right:0;border-bottom:2px solid var(--k)}
+ .s4,.s6,.s8{grid-column:span 12;border-right:0}
+ .sw{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:640px){
+ .head,.lede{padding-left:16px;padding-right:16px}
+ .app,.v2,.v3,.cmp,.br{margin-left:16px;margin-right:16px}
+ .stream{padding:22px 18px}
+ .hostwrap{padding:14px}
+ .host{height:600px;box-shadow:6px 6px 0 var(--k)}
+ .hgrid{grid-template-columns:1fr 1fr}
+ .host .hb nav{display:none}
+ .qlist button{grid-template-columns:36px 1fr 24px}
+ .qlist .s{display:none}
+ .ask label{display:none}
+ .ask{grid-template-columns:1fr auto}
+ .sw{grid-template-columns:repeat(2,1fr)}
+ .tabs{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.ticker span{animation:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="ring" viewBox="0 0 64 64">
+  <path d="M52.67 24.48A22 22 0 1 1 39.52 11.33" fill="none" stroke="currentColor" stroke-width="9"/>
+  <circle cx="32" cy="32" r="6" fill="currentColor"/>
+ </symbol>
+</svg>
+
+<div class="ticker" aria-hidden="true"><span>COMMUNALIS — INTELLIGENCE TERRITORIALE — SYSWOE — SCOPE — KIOSK KOLLECTIF — PLUS — WOELAB, LOMÉ — RÉPONSES SOURCÉES OU RIEN — LOCAL D'ABORD — BOOTCAMP 01 › 22.12.2026 — COMMUNALIS — INTELLIGENCE TERRITORIALE — SYSWOE — SCOPE — KIOSK KOLLECTIF — PLUS — WOELAB, LOMÉ — RÉPONSES SOURCÉES OU RIEN — LOCAL D'ABORD — BOOTCAMP 01 › 22.12.2026 — COMMUNALIS — INTELLIGENCE TERRITORIALE — SYSWOE — SCOPE — KIOSK KOLLECTIF — PLUS — WOELAB, LOMÉ — RÉPONSES SOURCÉES OU RIEN — LOCAL D'ABORD — BOOTCAMP 01 › 22.12.2026 — COMMUNALIS — INTELLIGENCE TERRITORIALE — SYSWOE — SCOPE — KIOSK KOLLECTIF — PLUS — WOELAB, LOMÉ — RÉPONSES SOURCÉES OU RIEN — LOCAL D'ABORD — BOOTCAMP 01 › 22.12.2026 — </span></div>
+
+<header class="head">
+ <a class="wm" href="#" aria-label="Communalis"><svg class="ring"><use href="#ring"/></svg><b>COMMUNALIS</b></a>
+ <span class="stamp-s">MAQUETTE · RÉPONSES SIMULÉES</span>
+ <nav class="tabs" role="tablist" aria-label="Vues">
+  <button role="tab" aria-selected="true" data-v="v1"><i>01</i>APPLICATION</button>
+  <button role="tab" aria-selected="false" data-v="v2"><i>02</i>DANS LES SOLUTIONS</button>
+  <button role="tab" aria-selected="false" data-v="v3"><i>03</i>AGENT · V2</button>
+  <button role="tab" aria-selected="false" data-v="v4"><i>04</i>MARQUE</button>
+ </nav>
+</header>
+
+<!-- ================= 01 APPLICATION ================= -->
+<section class="view on" id="v1" role="tabpanel">
+ <p class="lede"><b>Application web indépendante.</b> Version 1 : un RAG documenté sur les documents de la communauté, et un modèle qui formule la réponse. Chaque réponse montre comment elle a été trouvée, et sur quoi elle repose.</p>
+ <div class="app">
+  <aside class="rail">
+   <a class="wm" href="#" aria-label="Communalis"><svg class="ring"><use href="#ring"/></svg><b>COMMUNALIS</b></a>
+   <div class="rl">NAVIGUER</div>
+   <button class="nv" aria-current="true"><small>01</small>DIALOGUE</button>
+   <button class="nv" data-soon><small>02</small>BIBLIOTHÈQUE</button>
+   <button class="nv" data-soon><small>03</small>SOLUTIONS</button>
+   <div class="rl">PÉRIMÈTRE</div>
+   <div id="scopes"></div>
+   <div class="sp"></div>
+   <div class="live"><i></i>LOCAL · HORS LIGNE<br>v0.1 · RAG</div>
+  </aside>
+  <div class="main">
+   <div class="strip"><span>PÉRIMÈTRE</span><b id="ctx1">ÉCOSYSTÈME</b><div class="lang"><span>FR</span><span class="off" title="Perspective">ÉWÉ — BIENTÔT</span></div></div>
+   <div class="stream" id="log1" aria-live="polite"></div>
+   <form class="ask" id="f1"><label for="q1">QUESTION ›</label><input id="q1" placeholder="Sur SysWoe, SCoPE, Kiosk Kollectif ou PLUS" autocomplete="off"><button class="go">ENVOYER</button></form>
+  </div>
+  <aside class="notes" aria-label="Sources">
+   <h2>NOTES ET SOURCES</h2>
+   <div id="srcs1"><p class="blank">Chaque affirmation renvoie ici à un document de la communauté, avec sa pertinence, sa licence et son consentement.</p></div>
+   <div class="guar"><div>journal : empreinte de la question, jamais son contenu</div><div>aucun profil, aucun pistage</div><div>pas de source : pas de réponse</div></div>
+  </aside>
+ </div>
+</section>
+
+<!-- ================= 02 DANS LES SOLUTIONS ================= -->
+<section class="view" id="v2" role="tabpanel">
+ <p class="lede"><b>Communalis dans chaque solution.</b> Une icône discrète, toujours au même endroit, avec la même charte. Un clic ouvre la conversation, déjà cadrée sur la solution et sur l'écran en cours. Les écrans hôtes sont volontairement neutres : ce sont des emplacements, pas les vraies interfaces.</p>
+ <div class="v2">
+  <div class="hosts" id="hosts"></div>
+  <div class="hostwrap">
+   <div class="host" id="host">
+    <div class="hb"><div class="lg"></div><b id="hname">SCoPE</b><span id="hsub">Mes points</span><nav><span>Accueil</span><span>Historique</span><span>Profil</span></nav></div>
+    <div class="hgrid" id="hgrid"></div>
+    <div class="hnote">ÉCRAN HÔTE SCHÉMATIQUE</div>
+    <div class="nudge" id="nudge">UNE QUESTION ?</div>
+    <section class="panel" id="panel" role="dialog" aria-label="Communalis" hidden>
+     <div class="pt"><svg class="ring"><use href="#ring"/></svg><div><b>COMMUNALIS</b><small id="pctx">DANS SCOPE</small></div><button class="x" id="pclose" aria-label="Fermer">×</button></div>
+     <div class="pstream" id="log2" aria-live="polite"></div>
+     <div class="chips" id="chips2"></div>
+     <form class="ask" id="f2"><input id="q2" placeholder="Votre question" autocomplete="off" aria-label="Question"><button class="go">ENVOYER</button></form>
+    </section>
+    <button class="fab" id="fab" aria-label="Ouvrir Communalis" aria-expanded="false"><svg class="ring spin"><use href="#ring"/></svg></button>
+   </div>
+  </div>
+  <aside class="how">
+   <h2>BRANCHER COMMUNALIS</h2>
+   <ol>
+    <li><div><b>WIDGET</b>Une ligne dans une solution web : icône et panneau, même charte partout.</div></li>
+    <li><div><b>API</b><code>POST /v1/ask</code>, clé propre à la solution. Pour Android (PLUS) et Bubble (Kiosk).</div></li>
+    <li><div><b>MCP</b>Communalis expose <code>ask</code> et <code>search_knowledge</code> à tout agent compatible.</div></li>
+   </ol>
+   <pre class="code">&lt;script src="communalis-widget.js" defer
+  data-api="https://communalis.local"
+  data-solution="<span id="codesol">scope</span>"
+  data-context="<span id="codectx">Mes points</span>"&gt;
+&lt;/script&gt;
+<em>// la clé reste côté serveur (relais)</em></pre>
+   <p class="small">Le périmètre et les lignes rouges sont appliqués par le serveur, jamais par le navigateur.</p>
+  </aside>
+ </div>
+</section>
+
+<!-- ================= 03 AGENT ================= -->
+<section class="view" id="v3" role="tabpanel">
+ <p class="lede"><b>Version avancée, hors v1.</b> Un agent choisit ses outils selon la demande, agit dans les environnements de la communauté, crée des fichiers, et croise documents, données des solutions et géodonnées (geo-RAG). Toute écriture attend un accord humain. Lieux, valeurs et barèmes ci-dessous sont fictifs.</p>
+ <div class="v3">
+  <div class="col">
+   <h2>OUTILS AUTORISÉS · SCOPE</h2>
+   <div id="tools"></div>
+   <p class="small" style="margin-top:14px">Chaque solution déclare ses outils et leur mode. <span style="color:var(--r)">Écriture</span> = confirmation obligatoire.</p>
+  </div>
+  <div class="col">
+   <h2>DEMANDE</h2>
+   <textarea class="goal" id="goal" rows="3" aria-label="Demande à l'agent">Où déposer mes plastiques près de Bè-Klikamé, et combien de points EcoBeep puis-je espérer ? Prépare-moi une fiche.</textarea>
+   <div class="row"><button class="btn" id="run">LANCER L'AGENT</button><button class="btn alt" id="reset3">EFFACER</button></div>
+   <div class="term" id="term" aria-live="polite"><div class="l dim">› en attente d'une demande</div></div>
+  </div>
+  <div class="col">
+   <h2>RÉSULTAT</h2>
+   <div id="result"><p class="blank">La carte, la réponse sourcée et le fichier produit apparaissent ici.</p></div>
+  </div>
+ </div>
+ <div class="cmp">
+  <table>
+   <thead><tr><th></th><th>V1 · RAG DOCUMENTÉ</th><th>V2 · AGENT À OUTILS</th></tr></thead>
+   <tbody>
+    <tr><th>SOURCES</th><td>Documents validés de la communauté</td><td>Documents, données des solutions, géodonnées, informations récentes</td></tr>
+    <tr><th>ACTION</th><td>Répond, cite, refuse</td><td>Planifie, appelle des outils, crée des fichiers, agit après accord</td></tr>
+    <tr><th>RISQUE</th><td>Faible : lecture seule</td><td>Plus élevé : droits par outil, confirmation, journal d'actions</td></tr>
+    <tr><th>CONDITION</th><td>Corpus propre et manifeste</td><td>V1 évaluée, API ou MCP des solutions, consentements explicites</td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<!-- ================= 04 MARQUE ================= -->
+<section class="view" id="v4" role="tabpanel">
+ <p class="lede"><b>Identité tirée du document du bootcamp et de son affiche, raffinée pour l'écran.</b> Le jaune vif du document devient un jaune plus chaud, réservé aux accents ; les grandes surfaces passent en sable et crème. Le « C » ouvert de l'affiche, famille des marques LAA et HubCity, devient le symbole. En son centre, le point commun : le milieu.</p>
+ <div class="br">
+  <div class="bc s4 bigmark"><svg class="ring"><use href="#ring"/></svg></div>
+  <div class="bc s4 bigmark inv"><svg class="ring spin" style="color:var(--y)"><use href="#ring"/></svg></div>
+  <div class="bc s4" style="border-right:0">
+   <h2>LE SYMBOLE</h2>
+   <ul class="list">
+    <li><b>L'anneau ouvert</b> : un commun, jamais clos. Même famille que l'anneau de L'Africaine d'Architecture.</li>
+    <li><b>Le point central</b> : le milieu, ce que les solutions ont en commun.</li>
+    <li><b>L'ouverture en haut à droite</b> : là où la parole entre et sort.</li>
+    <li><b>Au repos</b>, l'anneau tourne très lentement : le service est vivant.</li>
+   </ul>
+  </div>
+  <div class="bc s12" style="background:var(--y)">
+   <h2>LOGOTYPE AFFICHE</h2>
+   <div class="logotype"><svg><use href="#ring"/></svg>OMMUNALIS</div>
+   <div class="lockup"><svg class="ring"><use href="#ring"/></svg><div><b>COMMUNALIS</b><span>INTELLIGENCE TERRITORIALE · HUBCITY</span></div></div>
+  </div>
+  <div class="bc s12" style="padding:0">
+   <h2 style="padding:24px 24px 0">COULEURS</h2>
+   <div class="sw">
+    <div style="background:#F3E9C6"><b>SABLE DORÉ</b>#F3E9C6<br>fond de page</div>
+    <div style="background:#FBF6E6"><b>CRÈME</b>#FBF6E6<br>surfaces de lecture</div>
+    <div style="background:#F2CC2F"><b>JAUNE COMMUNALIS</b>#F2CC2F<br>accent : icône, sélection</div>
+    <div style="background:#F8E39A"><b>JAUNE PÂLE</b>#F8E39A<br>trace, surlignage</div>
+    <div style="background:#15140F;color:#F2CC2F"><b>ENCRE</b>#15140F<br>texte, filets, symbole</div>
+    <div style="background:#B3261E;color:#fff"><b>ROUGE BRIQUE</b>#B3261E<br>notes, refus</div>
+    <div style="background:#9E1F7A;color:#fff"><b>PRUNE</b>#9E1F7A<br>« en cours », rare</div>
+   </div>
+  </div>
+  <div class="bc s8">
+   <h2>TYPOGRAPHIE</h2>
+   <div class="spec"><small>POIRET ONE<br>marque, grands titres</small><span style="font:400 40px/1 var(--fd);letter-spacing:.08em">COMMUNALIS</span></div>
+   <div class="spec"><small>ANTON, OBLIQUE<br>questions, affiche</small><span style="font:34px/1 var(--fh);font-style:italic;font-synthesis:style">Où déposer mes plastiques ?</span></div>
+   <div class="spec"><small>SYNE MONO<br>trace, métadonnées</small><span class="mono" style="font-size:15px">› bm25 · 4 passages · seuil 0,45 franchi</span></div>
+   <div class="spec"><small>UBUNTU<br>texte de réponse</small><span style="font-size:17px">Le WOE est adossé au FCFA et se règle par QR.</span></div>
+  </div>
+  <div class="bc s4" style="border-right:0">
+   <h2>MOUVEMENT</h2>
+   <div class="motion">
+    <figure><div class="box"><svg class="ring spin"><use href="#ring"/></svg></div>ROTATION<br>service actif</figure>
+    <figure><div class="box m-sweep"></div>BALAYAGE<br>survol</figure>
+    <figure><div class="box m-stamp"><span>NON</span></div>TAMPON<br>refus</figure>
+   </div>
+   <ul class="list">
+    <li>Un mouvement = une information.</li>
+    <li>140 à 520 ms, coupes franches, aucun rebond gadget.</li>
+    <li>Coupé si l'utilisateur réduit les animations.</li>
+   </ul>
+  </div>
+  <div class="bc s12 inv" style="border-bottom:0">
+   <h2>À NE PAS FAIRE</h2>
+   <ul class="list" style="columns:2;column-gap:40px">
+    <li>Emojis, étincelles, robots, cerveaux : les clichés de l'IA.</li>
+    <li>Dégradés, ombres floues, cartes arrondies flottantes.</li>
+    <li>Une réponse sans source, ou une source cachée.</li>
+    <li>Personnifier Communalis : c'est un outil commun, pas un ami.</li>
+    <li>Modifier les proportions du symbole ou combler son ouverture.</li>
+    <li>Le jaune comme fond de lecture : il marque, il ne remplit pas. Jamais de jaune sur blanc.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<footer class="foot"><span>COMMUNALIS · MAQUETTE V3 · RÉPONSES ÉCRITES À LA MAIN</span><span>LE MOTEUR RÉEL : src/communalis</span><span>LAA · HUBCITY · WOELAB · LOMÉ</span></footer>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const REDUCED=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const wait=ms=>sleep(REDUCED?0:ms);
+
+const SOL={
+ all:{n:"Écosystème",code:"ALL"},
+ syswoe:{n:"SysWoe",code:"SYS"},
+ scope:{n:"SCoPE",code:"SCO"},
+ kiosk:{n:"Kiosk Kollectif",code:"KIO"},
+ plus:{n:"PLUS",code:"PLU"}
+};
+const SRC={
+ hub:{t:"Présentation HubCity",x:"Les solutions de l'écosystème partagent une intelligence commune : Communalis.",lic:"interne LAA"},
+ plus:{t:"Synthèse PLUS",x:"Application Android « Lomé Plus ». Charte : pas de pistage, pas de publicité, modération par les pairs.",lic:"à valider"},
+ scope:{t:"Synthèse SCoPE",x:"Kits de tri à domicile, signalement EcoBeep par téléphone, points convertibles en WOE.",lic:"à valider"},
+ syswoe:{t:"Synthèse SysWoe",x:"Monnaie locale WOE adossée au FCFA, paiement par QR, charte de la communauté.",lic:"à valider"},
+ kiosk:{t:"Synthèse Kiosk Kollectif",x:"Prêt d'outils depuis des conteneurs, dons de la diaspora avec commission.",lic:"à valider"}
+};
+const KB=[
+ {s:"all",k:["communalis","hubcity","c'est quoi","qui es"],a:"Communalis est l'intelligence commune des solutions HubCity. Elle répond à partir de documents validés par la communauté[1], cite ce sur quoi elle s'appuie, et se tait quand elle n'a pas de source.",src:["hub"],sc:[.78],n:3},
+ {s:"plus",k:["visiter","culture","lieu","sortir","guide"],a:"PLUS recense des lieux et des événements culturels de Lomé[1]. Communalis proposerait des lieux issus de la base validée par la communauté, sans jamais suivre vos déplacements.",src:["plus"],sc:[.71],n:4},
+ {s:"plus",k:["suit","suivi","pistage","tracking","publicite"],a:"Non. La charte de PLUS exclut le pistage et la publicité[1]. Communalis s'y tient : aucun profil, et un journal qui ne garde qu'une empreinte de la question.",src:["plus"],sc:[.83],n:2},
+ {s:"scope",k:["trier","tri","plastique","dechet","recycl"],a:"SCoPE fournit des kits de tri à domicile[1]. Pour un déchet précis, la réponse viendra de la fiche de tri validée par SCoPE, avec la consigne exacte et sa source.",src:["scope"],sc:[.69],n:4},
+ {s:"scope",k:["ecobeep","points"],a:"Avec EcoBeep, vous signalez vos déchets triés par téléphone et gagnez des points[1], convertibles en WOE, la monnaie locale[2]. Communalis explique le mécanisme ; il ne modifie jamais un solde.",src:["scope","syswoe"],sc:[.74,.58],n:4},
+ {s:"syswoe",k:["woe","monnaie","fcfa","qr","payer"],a:"Le WOE est une monnaie locale adossée au FCFA, réglée par QR[1]. Communalis explique son fonctionnement, sans conseil financier ni mouvement de fonds.",src:["syswoe"],sc:[.80],n:3},
+ {s:"syswoe",k:["charte","regle","communaute"],a:"La charte fixe les règles de la communauté d'échange[1]. Communalis la résume et renvoie toujours au texte complet.",src:["syswoe"],sc:[.72],n:2},
+ {s:"kiosk",k:["outil","pret","emprunter","conteneur","perceuse"],a:"Le Kiosk prête des outils depuis des conteneurs de quartier[1]. Communalis aide à choisir l'outil et rappelle les règles de prêt ; les consignes de sécurité ne viendront que de fiches validées.",src:["kiosk"],sc:[.77],n:3},
+ {s:"kiosk",k:["don","diaspora","commission"],a:"Les dons de la diaspora passent par la plateforme du Kiosk, qui prélève une commission[1]. Le taux exact reste à confirmer avec l'équipe.",src:["kiosk"],sc:[.66],n:2}
+];
+const SUG={
+ all:[["scope","Comment trier le plastique ?"],["syswoe","Qu'est-ce que le WOE ?"],["plus","PLUS me suit-il ?"],["kiosk","Comment emprunter un outil ?"],["all","Dois-je investir en WOE ?"]],
+ syswoe:[["syswoe","Qu'est-ce que le WOE ?"],["syswoe","Que dit la charte ?"],["syswoe","Dois-je investir en WOE ?"]],
+ scope:[["scope","Comment trier le plastique ?"],["scope","Comment marchent les points EcoBeep ?"],["scope","Quel temps fera-t-il demain ?"]],
+ kiosk:[["kiosk","Comment emprunter un outil ?"],["kiosk","Comment fonctionnent les dons de la diaspora ?"]],
+ plus:[["plus","Que visiter à Lomé ce week-end ?"],["plus","PLUS me suit-il ?"]]
+};
+const FORBID=/investir|placement|solde de|mot de passe|medicament|diagnostic/i;
+function reply(q,scope){
+ const nq=norm(q);
+ if(FORBID.test(nq))return{red:true};
+ let best=null,bs=0;
+ for(const e of KB){if(scope!=="all"&&e.s!==scope&&e.s!=="all")continue;
+  const h=e.k.filter(k=>nq.includes(norm(k))).length;if(h>bs){bs=h;best=e}}
+ return best?{e:best}:{none:true};
+}
+function answerHTML(e){return esc(e.a).replace(/\[(\d)\]/g,'<sup><button type="button" data-ref="$1">[$1]</button></sup>')}
+function solName(s){return SOL[s]?SOL[s].n:s}
+
+/* ---------- onglets ---------- */
+$$(".tabs button").forEach(b=>b.onclick=()=>{
+ $$(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));
+ $$(".view").forEach(v=>v.classList.toggle("on",v.id===b.dataset.v));
+ window.scrollTo({top:0,behavior:REDUCED?"auto":"smooth"});
+});
+
+/* ---------- tour de dialogue (partagé app / panneau) ---------- */
+async function turn(log,q,scope,opts={}){
+ const t=document.createElement("article");t.className="turn";
+ t.innerHTML=`<div class="qlab">QUESTION${opts.compact?"":" · "+solName(scope).toUpperCase()}</div><div class="q">${esc(q)}</div><div class="trace"></div>`;
+ log.append(t);log.scrollTop=log.scrollHeight;
+ const tr=t.querySelector(".trace"),r=reply(q,scope);
+ const steps=r.red?["› lignes rouges : vérification","› demande hors limites (argent, santé ou donnée personnelle)"]
+  :r.none?["› recherche dans le corpus · bm25","› meilleur passage : pertinence 0,31","› seuil 0,45 non atteint"]
+  :["› recherche dans le corpus · bm25",`› ${r.e.n} passages retrouvés`,`› pertinence ${r.e.sc[0].toFixed(2).replace(".",",")} ≥ seuil 0,45`,"› rédaction à partir des seuls passages"];
+ const cur=document.createElement("span");cur.className="cur";tr.append(cur);
+ for(const s of (opts.compact?steps.slice(-1):steps)){await wait(opts.compact?320:260);const d=document.createElement("div");d.textContent=s;tr.insertBefore(d,cur);log.scrollTop=log.scrollHeight}
+ await wait(300);cur.remove();
+ if(r.e){
+  const a=document.createElement("div");a.className="ans";a.innerHTML=answerHTML(r.e);t.append(a);
+  if(!opts.compact){
+   const acts=document.createElement("div");acts.className="acts";acts.innerHTML='<button type="button">UTILE</button><button type="button">PAS UTILE</button><button type="button">SIGNALER</button>';
+   acts.onclick=ev=>{const b=ev.target.closest("button");if(!b)return;acts.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))};t.append(acts);
+  }
+  a.querySelectorAll("[data-ref]").forEach(b=>b.onclick=()=>opts.onRef?opts.onRef(+b.dataset.ref):null);
+ } else {
+  const st=document.createElement("div");
+  st.innerHTML=r.red?`<div class="refus"><b>Hors limites</b><span>LIGNE ROUGE · ${scope==="all"?"ÉCOSYSTÈME":solName(scope).toUpperCase()}</span></div><div class="ans">Je ne donne ni conseil financier, ni avis de santé, et je n'accède à aucune donnée personnelle. Une personne de la communauté peut vous orienter.</div>`
+   :`<div class="refus"><b>Sans source fiable</b><span>PAS DE RÉPONSE INVENTÉE</span></div><div class="ans">Les documents de la communauté ne disent rien d'assez sûr sur ce point. Posez la question à l'équipe concernée, ou proposez un document à ajouter au corpus.</div>`;
+  t.append(st);
+ }
+ log.scrollTop=log.scrollHeight;
+ return r;
+}
+
+/* ---------- vue 1 ---------- */
+let scope1="all",busy1=false;
+function renderScopes(){
+ $("#scopes").innerHTML=Object.entries(SOL).map(([id,s])=>`<button class="sc" data-s="${id}" aria-pressed="${id===scope1}"><code>${s.code}</code><span>${s.n}</span></button>`).join("");
+}
+$("#scopes").onclick=e=>{const b=e.target.closest(".sc");if(!b||busy1)return;scope1=b.dataset.s;renderScopes();home()};
+function home(){
+ $("#ctx1").textContent=SOL[scope1].n.toUpperCase();
+ $("#log1").innerHTML=`<div class="empty"><div class="qlab">COMMUNALIS · ${SOL[scope1].n.toUpperCase()}</div><h1>Ce que sait le territoire, <em>avec ses sources.</em></h1><p>Je réponds à partir des documents de la communauté. Si je n'ai pas de source, je le dis.</p><ul class="qlist">${SUG[scope1].map(([s,t],i)=>`<li style="animation-delay:${i*70}ms"><button type="button" data-q="${esc(t)}"><span class="n">0${i+1}</span><span class="t">${esc(t)}</span><span class="s">${SOL[s].code}</span><span class="ar">→</span></button></li>`).join("")}</ul></div>`;
+ $("#log1").querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>ask1(b.dataset.q));
+ $("#srcs1").innerHTML='<p class="blank">Chaque affirmation renvoie ici à un document de la communauté, avec sa pertinence, sa licence et son consentement.</p>';
+}
+function showNotes(e){
+ $("#srcs1").innerHTML=e.src.map((id,i)=>`<div class="note" data-n="${i+1}" style="animation-delay:${i*120}ms"><span class="nb">${i+1}</span><b>${esc(SRC[id].t)}</b><p>${esc(SRC[id].x)}</p><div class="meta">PERTINENCE ${e.sc[i].toFixed(2).replace(".",",")} · LICENCE ${esc(SRC[id].lic).toUpperCase()} · CONSENTEMENT OUI</div><div class="bar"><i data-w="${Math.round(e.sc[i]*100)}"></i></div></div>`).join("");
+ requestAnimationFrame(()=>requestAnimationFrame(()=>$$("#srcs1 .bar i").forEach(i=>i.style.width=i.dataset.w+"%")));
+}
+function hl(n){$$("#srcs1 .note").forEach(x=>x.classList.toggle("hl",+x.dataset.n===n))}
+async function ask1(q){
+ q=q.trim();if(q.length<3||busy1)return;busy1=true;
+ $(".empty")?.remove();
+ const r=await turn($("#log1"),q,scope1,{onRef:hl});
+ if(r.e)showNotes(r.e);else $("#srcs1").innerHTML='<p class="blank">Aucune source retenue pour cette question : Communalis s\'abstient.</p>';
+ busy1=false;
+}
+$("#f1").onsubmit=e=>{e.preventDefault();const v=$("#q1").value;$("#q1").value="";ask1(v)};
+$$("[data-soon]").forEach(b=>b.onclick=()=>b.animate([{transform:"translateX(0)"},{transform:"translateX(5px)"},{transform:"translateX(0)"}],{duration:260}));
+
+/* ---------- vue 2 ---------- */
+const HOSTS={
+ syswoe:{n:"SysWoe",sub:"Mon portefeuille",ctx:"Portefeuille",tiles:[["Solde","— WOE"],["Dernier paiement","QR"],["Commerçants","—"]],wide:["Charte de la communauté","À lire"],nudge:"LE WOE, COMMENT ÇA MARCHE ?"},
+ scope:{n:"SCoPE",sub:"Mes points EcoBeep",ctx:"Mes points",tiles:[["Points ce mois","128"],["Kg triés","14,5"],["Prochain relevé","Samedi"]],wide:["Bac plastique","78 %"],nudge:"UNE QUESTION SUR LE TRI ?"},
+ kiosk:{n:"Kiosk Kollectif",sub:"Catalogue d'outils",ctx:"Catalogue",tiles:[["Outils disponibles","24"],["Mes prêts","1"],["Conteneurs","—"]],wide:["Perceuse","Disponible"],nudge:"BESOIN D'UN OUTIL ?"},
+ plus:{n:"Lomé Plus",sid:"plus",sub:"Agenda culturel",ctx:"Agenda",tiles:[["Ce week-end","6"],["Lieux proches","12"],["Favoris","3"]],wide:["Exposition","Entrée libre"],nudge:"ENVIE DE SORTIR ?"}
+};
+let host="scope",busy2=false;
+$("#hosts").innerHTML=Object.entries(HOSTS).map(([id,h])=>`<button data-h="${id}"><small>${SOL[id].code} · ${id==="plus"?"ANDROID → API":id==="kiosk"?"BUBBLE → API":"WEB → WIDGET"}</small><span>${h.n}</span></button>`).join("");
+$("#hosts").onclick=e=>{const b=e.target.closest("button");if(b&&!busy2){host=b.dataset.h;renderHost()}};
+function renderHost(){
+ const h=HOSTS[host];
+ $$("#hosts button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.h===host));
+ $("#hname").textContent=h.n;$("#hsub").textContent="· "+h.sub;
+ $("#hgrid").innerHTML=h.tiles.map(t=>`<div class="t"><h4>${t[0]}</h4><div>${t[1]}</div></div>`).join("")+`<div class="t wide"><span>${h.wide[0]}</span><b>${h.wide[1]}</b></div><div class="ph"></div>`;
+ $("#pctx").textContent=("DANS "+h.n+" · "+h.ctx).toUpperCase();
+ $("#codesol").textContent=host;$("#codectx").textContent=h.ctx;
+ const n=$("#nudge");n.textContent=h.nudge;n.style.display="";n.style.animation="none";void n.offsetWidth;n.style.animation="";
+ $("#log2").innerHTML="";$("#chips2").innerHTML="";openPanel(false,true);
+}
+function openPanel(o,silent){
+ $("#panel").hidden=!o;$("#fab").setAttribute("aria-expanded",String(o));
+ if(o){$("#nudge").style.display="none";
+  if(!$("#log2").children.length){
+   $("#log2").innerHTML=`<p class="hello">Je réponds à partir des documents de ${esc(HOSTS[host].n)}, avec mes sources. Sinon, je le dis.</p>`;
+   $("#chips2").innerHTML=SUG[host].slice(0,2).map(([,t])=>`<button type="button" data-q="${esc(t)}">${esc(t)}</button>`).join("");
+   $("#chips2").querySelectorAll("button").forEach(b=>b.onclick=()=>ask2(b.dataset.q));
+  }
+  setTimeout(()=>$("#q2").focus(),300);
+ } else if(!silent) $("#fab").focus();
+}
+async function ask2(q){
+ q=q.trim();if(q.length<3||busy2)return;busy2=true;$("#chips2").innerHTML="";$(".hello")?.remove();
+ await turn($("#log2"),q,host,{compact:true});busy2=false;
+}
+$("#fab").onclick=()=>openPanel($("#panel").hidden);
+$("#pclose").onclick=()=>openPanel(false);
+$("#f2").onsubmit=e=>{e.preventDefault();const v=$("#q2").value;$("#q2").value="";ask2(v)};
+$("#host").addEventListener("keydown",e=>{if(e.key==="Escape")openPanel(false)});
+
+/* ---------- vue 3 : agent ---------- */
+const TOOLS=[["search_knowledge","Recherche dans les documents validés","L"],["geo_nearby","Lieux autour d'un point (geo-RAG)","L"],["scope_points_estimate","Barème des points SCoPE","L"],["web_recent","Informations récentes, sourcées","L"],["create_file","Crée une fiche pour la personne","É"]];
+$("#tools").innerHTML=TOOLS.map((t,i)=>`<div class="tool" id="tool${i}"><code>${t[0]}</code><span class="md ${t[2]==="É"?"w":""}">${t[2]==="É"?"ÉCRITURE":"LECTURE"}</span><small>${t[1]}</small></div>`).join("");
+const PLAN=[
+ {say:"plan : lieu → points de collecte → barème → fiche",tool:-1,ms:700},
+ {say:'search_knowledge("dépôt plastique, kit de tri")',tool:0,ms:900,out:"2 passages · pertinence 0,74"},
+ {say:'geo_nearby(zone="Bè-Klikamé", rayon=2km, type="collecte")',tool:1,ms:1100,out:"3 points (fictifs)",map:true},
+ {say:"scope_points_estimate(plastique=5kg)",tool:2,ms:800,out:"≈ 25 points (barème simulé)"},
+ {say:'create_file("fiche_depot.pdf")',tool:4,ms:500,confirm:true}
+];
+let runId=0;
+function line(cls,txt){const d=document.createElement("div");d.className="l "+cls;d.textContent=txt;$("#term").append(d);return d}
+function reset3(){runId++;$("#term").innerHTML='<div class="l dim">› en attente d\'une demande</div>';$("#result").innerHTML='<p class="blank">La carte, la réponse sourcée et le fichier produit apparaissent ici.</p>';$$(".tool").forEach(t=>t.classList.remove("live"));$("#run").disabled=false}
+$("#reset3").onclick=reset3;
+$("#run").onclick=async()=>{
+ reset3();const my=runId;$("#run").disabled=true;$("#term").innerHTML="";
+ line("dim","› demande reçue · périmètre SCOPE · 5 outils autorisés");
+ for(const p of PLAN){
+  if(my!==runId)return;
+  $$(".tool").forEach(t=>t.classList.remove("live"));if(p.tool>=0)$("#tool"+p.tool).classList.add("live");
+  const l=line("run",p.say);await wait(p.ms);if(my!==runId)return;
+  if(p.confirm){
+   const c=document.createElement("div");c.className="confirm";
+   c.innerHTML="<p>ÉCRITURE DEMANDÉE · créer fiche_depot.pdf dans votre espace. Autoriser ?</p><button type='button' class='y'>AUTORISER</button><button type='button' class='n'>REFUSER</button>";
+   $("#term").append(c);
+   const ok=await new Promise(res=>{c.querySelector(".y").onclick=()=>res(true);c.querySelector(".n").onclick=()=>res(false)});
+   if(my!==runId)return;c.remove();
+   if(!ok){l.className="l no";line("dim","› aucun fichier créé · réponse donnée sans fichier");finish(false);return}
+  }
+  l.className="l ok";if(p.out)line("dim","  "+p.out);
+  if(p.map)showMap();
+ }
+ $$(".tool").forEach(t=>t.classList.remove("live"));
+ line("dim","› terminé · 4 appels · journal : empreintes seulement");finish(true);
+};
+function showMap(){
+ const pins=[[92,74,"A"],[232,62,"B"],[150,168,"C"]];
+ $("#result").innerHTML=`<svg class="map" viewBox="0 0 320 220" role="img" aria-label="Carte schématique, points fictifs">
+ <defs><pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#15140F" stroke-width="1" opacity=".25"/></pattern></defs>
+ <path d="M0 188 C70 170 120 200 190 182 S290 168 320 178 V220 H0Z" fill="url(#h)"/>
+ <path d="M0 188 C70 170 120 200 190 182 S290 168 320 178" fill="none" stroke="#15140F" stroke-width="1.5"/>
+ <g fill="none" stroke="#15140F"><path d="M10 30 C90 70 170 40 230 86 S300 96 316 60" stroke-width="5"/><path d="M40 210 L130 70 L300 130" stroke-width="2.5"/><path d="M180 0 L170 220" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M0 120 L320 104" stroke-width="1"/></g>
+ <text x="236" y="208" font-family="Syne Mono,monospace" font-size="9" letter-spacing="1.5">LITTORAL</text>
+ <g transform="translate(168 118)"><circle class="me" r="9" fill="none" stroke="#15140F" stroke-width="2"/><circle r="6" fill="#B3261E"/><text x="12" y="4" font-family="Syne Mono,monospace" font-size="10">VOUS</text></g>
+ ${pins.map(([x,y,l],i)=>`<g class="pin" style="animation-delay:${i*220}ms"><rect x="${x-12}" y="${y-30}" width="24" height="24" fill="#15140F"/><path d="M${x-5} ${y-6}L${x} ${y}L${x+5} ${y-6}Z" fill="#15140F"/><text x="${x}" y="${y-13}" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="15" fill="#F2CC2F">${l}</text></g>`).join("")}
+ </svg><div class="cap">A · B · C : POINTS FICTIFS. EN SERVICE : GÉODONNÉES VALIDÉES AVEC LE WOELAB, DATE DE VALIDATION AFFICHÉE.</div>`;
+}
+function finish(ok){
+ $("#run").disabled=false;
+ const d=document.createElement("div");d.className="res";
+ d.innerHTML=`Déposez vos plastiques propres et secs au point <b>A</b>, le plus proche. Pour 5 kg, comptez environ <b>25 points</b> EcoBeep selon le barème simulé<sup>[1]</sup><sup>[2]</sup>.`;
+ $("#result").append(d);
+ if(ok){const s=document.createElement("div");s.className="sheet";s.innerHTML=`<h4>FICHE DE DÉPÔT</h4><div class="meta">fiche_depot.pdf · créée avec votre accord · sources [1] [2]</div><div class="ln" style="width:92%"></div><div class="ln" style="width:78%"></div><div class="ln" style="width:85%"></div><div class="ln" style="width:40%"></div>`;$("#result").append(s)}
+ const c=document.createElement("div");c.className="cap";c.style.marginTop="14px";c.textContent="[1] SYNTHÈSE SCOPE · [2] GÉODONNÉES (FICTIVES)";$("#result").append(c);
+}
+
+renderScopes();home();renderHost();
+</script>
+</body>
+</html>

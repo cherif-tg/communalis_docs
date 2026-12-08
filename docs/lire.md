@@ -1,0 +1,48 @@
+# Guide de lecture
+
+Ce site rassemble toute l'étude de **Communalis**, conduite pendant le Bootcamp Communalis (1er–22 décembre 2026, WoeLab Lomé) : la conception du service comme intelligence centrale des solutions HubCity (SysWoe, SCoPE, Kiosk Kollectif, PLUS), les cas d'usage, la faisabilité technique et les ressources produites.
+
+## Par où commencer
+
+| Vous voulez… | Lisez |
+|---|---|
+| Comprendre le projet en dix minutes | [Contexte et vision](/01-contexte-et-vision), puis [Cas d'usage PLUS et SysWoe](/cas-usage/) |
+| Savoir ce qui est faisable, quand et à quelles conditions | [Faisabilité : synthèse](/faisabilite/) et [Plan d'exécution](/faisabilite/execution) |
+| Construire ou intégrer | [Architecture](/05-architecture), [Intégration](/10-integration), [Design, UX et intégration](/14-design-ux-et-integration) |
+| Préparer ou fournir des données | [Données et connaissances](/06-donnees-et-connaissances), [Collecte et stockage des données](/preparation/collecte-donnees) |
+| Voir le résultat attendu | [Maquette interactive](/ressources/maquette) |
+
+## Le dossier d'étude
+
+| # | Document | Question à laquelle il répond |
+|---|---|---|
+| 01 | [Contexte et vision](/01-contexte-et-vision) | Qu'est-ce que Communalis, et qu'attend-on de lui ? |
+| 02 | [Inventaire de l'existant](/02-inventaire-existant) | Que possédons-nous réellement (données, code, matériel, équipes) ? |
+| 03 | [Cas d'usage](/03-cas-usage) | Que peut faire Communalis, pour qui, et dans quel ordre ? |
+| 04 | [Contraintes](/04-contraintes) | Quelles limites techniques, éthiques et organisationnelles s'imposent ? |
+| 05 | [Architecture](/05-architecture) | Comment est-il construit ? |
+| 06 | [Données et connaissances](/06-donnees-et-connaissances) | Quoi collecter, comment le stocker et le gouverner ? |
+| 07 | [Modèles et entraînement](/07-modeles-et-entrainement) | Quels modèles, entraînés (ou non) comment ? |
+| 08 | [Déploiement](/08-deploiement) | Comment l'installer sur la machine cible du WoeLab ? |
+| 09 | [Inférence](/09-inference) | Comment répondre vite, juste et avec sources ? |
+| 10 | [Intégration](/10-integration) | Comment le brancher dans chaque solution ? |
+| 11 | [Évaluation et gouvernance](/11-evaluation-et-gouvernance) | Comment savoir que ça marche et que c'est légitime ? |
+| 12 | [Plan du bootcamp](/12-plan-bootcamp) | Que faire, quand, et qui ? |
+| 13 | [Questions ouvertes](/13-questions-ouvertes) | Ce qu'il faut encore demander aux organisateurs |
+| 14 | [Design, UX et intégration](/14-design-ux-et-integration) | Quelle interface, quelle marque, quelles formes d'intégration, quelle version avancée ? |
+
+Les études suivantes approfondissent deux solutions : [Cas d'usage PLUS et SysWoe](/cas-usage/) (5 décembre) et [Faisabilité et étude technique](/faisabilite/) (8 décembre). Les décisions structurantes sont consignées dans les [ADR](/adr/0001-rag-avant-entrainement).
+
+## Statut des informations
+
+Toute l'étude distingue trois niveaux, pour ne pas confondre l'établi et l'hypothèse :
+
+- **[Source]** : établi par les documents du bootcamp ou des solutions.
+- **[Hypothèse]** : déduction raisonnable, à vérifier.
+- **[Recommandation]** : choix proposé par l'étude, à discuter.
+
+Les synthèses de projet datent pour certaines de plusieurs années (SCoPE y décrit 47 utilisateurs et une plateforme bêta). Les chiffres sont à reconfirmer avec chaque équipe avant d'être utilisés en démonstration.
+
+## Le code
+
+Le dépôt contient aussi le noyau Communalis (API FastAPI, recherche BM25, seuil de refus, génération locale, manifeste de provenance, évaluation), le widget d'intégration et le jeu de démonstration. Voir le [README du dépôt](../README.md).

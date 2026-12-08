@@ -1,0 +1,32 @@
+/* Jetons de design Communalis — identité du document « Synthèse Communalis » et de l'affiche du Bootcamp
+   (LAA / HubCity / WoeLab), raffinée pour l'écran : le jaune vif devient un accent chaud,
+   les grandes surfaces passent en sable et crème. Changer ces variables suffit. */
+:root {
+  /* surfaces */
+  --c-bg: #F3E9C6;       /* sable doré : fond de page */
+  --c-cream: #FBF6E6;    /* crème : surfaces de lecture (dialogue, panneau) */
+  --c-paper: #FFFCF3;    /* papier : fichiers et artefacts produits */
+  /* accents */
+  --c-yellow: #F2CC2F;   /* jaune Communalis : icône, sélection, symbole sur noir */
+  --c-yellow-2: #F8E39A; /* jaune pâle : trace, surlignage */
+  --c-ink: #15140F;      /* encre chaude : texte, filets, symbole, rail */
+  --c-red: #B3261E;      /* rouge brique : appels de note, refus, écriture à confirmer */
+  --c-prune: #9E1F7A;    /* prune : état « en cours » de l'agent, une occurrence à la fois */
+  --c-grey: #8B8576;     /* gris chaud : métadonnées sur fond sombre */
+  --c-meta: #5C5647;     /* métadonnées sur fond clair */
+  /* typographie (fichiers dans docs/public/fonts/, hors ligne) */
+  --f-display: "Poiret One", "Century Gothic", "Futura", sans-serif;  /* marque, grands titres */
+  --f-heavy: Anton, "Bebas Neue", Impact, "Arial Narrow", sans-serif;  /* questions, affiche (italique) */
+  --f-mono: "Syne Mono", ui-monospace, "Courier New", monospace;       /* trace, métadonnées */
+  --f-text: Ubuntu, "Segoe UI", system-ui, sans-serif;                 /* lecture */
+  /* forme : angles droits, filets d'encre, ombres franches sans flou */
+  --rule: 2px solid var(--c-ink);
+  --rule-thin: 1px solid var(--c-ink);
+  --radius: 0;
+  --shadow-print: 8px 8px 0 var(--c-ink);
+  /* mouvement */
+  --ease: cubic-bezier(.2,.8,.2,1);
+  --snap: cubic-bezier(.7,0,.2,1);
+  --t-fast: 140ms; --t-med: 280ms; --t-slow: 520ms;
+}
+@media (prefers-reduced-motion: reduce) { :root { --t-fast:0ms; --t-med:0ms; --t-slow:0ms; } }

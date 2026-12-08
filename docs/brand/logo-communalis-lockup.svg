@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 80" role="img" aria-labelledby="t">
+  <title id="t">Communalis</title>
+  <style>@import url('https://fonts.googleapis.com/css2?family=Poiret+One&amp;family=Syne+Mono&amp;display=swap');</style>
+  <rect width="410" height="80" fill="#F2CC2F"/>
+  <g transform="translate(8 8)">
+    <path d="M52.67 24.48A22 22 0 1 1 39.52 11.33" fill="none" stroke="#15140F" stroke-width="9"/>
+    <circle cx="32" cy="32" r="6" fill="#15140F"/>
+  </g>
+  <text x="84" y="46" font-family="'Poiret One', 'Century Gothic', sans-serif" font-size="34" letter-spacing="3" fill="#15140F">COMMUNALIS</text>
+  <text x="86" y="64" font-family="'Syne Mono', ui-monospace, monospace" font-size="10.5" letter-spacing="2.4" fill="#15140F">INTELLIGENCE TERRITORIALE · HUBCITY</text>
+</svg>

@@ -1,0 +1,69 @@
+---
+layout: home
+title: Accueil
+
+hero:
+  name: COMMUNALIS
+  text: L'intelligence territoriale de l'écosystème HubCity
+  tagline: Étude, conception, cas d'usage et faisabilité d'un service d'IA local, qui répond à partir des connaissances de la communauté, cite ses sources et refuse quand il ne sait pas.
+  image:
+    light: /logo.svg
+    dark: /logo-dark.svg
+    alt: Symbole de Communalis
+  actions:
+    - theme: brand
+      text: Lire l'étude
+      link: /lire
+    - theme: alt
+      text: Cas d'usage
+      link: /cas-usage/
+    - theme: alt
+      text: Faisabilité
+      link: /faisabilite/
+    - theme: alt
+      text: Maquette
+      link: /ressources/maquette
+
+features:
+  - title: Contexte et vision
+    details: Ce qu'est une « IA de milieu », ce que possède déjà l'écosystème, et les contraintes qui s'imposent.
+    link: /01-contexte-et-vision
+    linkText: Dossier d'étude
+  - title: Cas d'usage PLUS et SysWoe
+    details: 18 cas étudiés, triés par valeur, données, faisabilité et risque, avec l'apport de l'IA et les garde-fous.
+    link: /cas-usage/
+    linkText: Voir les cas
+  - title: Faisabilité et étude technique
+    details: Données, outils, méthode pas à pas, charge, critères d'acceptation et verdict pour chaque cas.
+    link: /faisabilite/
+    linkText: Voir l'étude
+  - title: Architecture
+    details: Un seul noyau RAG, local et traçable, branché aux solutions par widget, API REST ou MCP.
+    link: /05-architecture
+    linkText: Conception
+  - title: Données et gouvernance
+    details: Manifeste de provenance, consentement, droit de retrait, journal sans contenu, lignes rouges par solution.
+    link: /06-donnees-et-connaissances
+    linkText: Règles des données
+  - title: Design et intégration
+    details: Une icône dans chaque solution, une interface web indépendante, une même identité visuelle.
+    link: /14-design-ux-et-integration
+    linkText: Design
+---
+
+<div class="home-band"><div class="inner">
+  <div><div class="num">4</div><div class="lbl">solutions : SysWoe, SCoPE, Kiosk Kollectif, PLUS</div></div>
+  <div><div class="num">18</div><div class="lbl">cas d'usage étudiés pour PLUS et SysWoe</div></div>
+  <div><div class="num">2</div><div class="lbl">cas prototypés pendant le bootcamp</div></div>
+  <div><div class="num">0</div><div class="lbl">réponse sans source, décision automatique ou profil</div></div>
+</div></div>
+
+<div class="partners">
+  <div class="label">Bootcamp Communalis · Lomé · 1er au 22 décembre 2026</div>
+  <div class="row">
+    <img src="/logos/logo_hubcity.png" alt="HubCity">
+    <img class="tall" src="/logos/logo_woelabs.png" alt="WoeLabs">
+    <img src="/logos/logo_woe.png" alt="Woe">
+    <img class="tall" src="/logos/logo_africaine_ink.png" alt="L'Africaine d'Architecture">
+  </div>
+</div>
