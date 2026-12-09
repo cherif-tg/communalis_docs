@@ -15,7 +15,7 @@ Node.js 18 ou plus récent.
 
 ## Sur Vercel
 
-1. Pousser le dépôt sur GitHub.
+1. Pousser le dépôt sur GitHub **en ligne de commande** (`git push`) ou avec GitHub Desktop. Le dossier caché `docs/.vitepress/` (configuration et thème) est indispensable : l'envoi par glisser-déposer sur le site de GitHub ignore les dossiers dont le nom commence par un point, et la construction échoue alors.
 2. Sur Vercel : **Add New › Project**, importer le dépôt.
 3. Laisser la racine du projet à la racine du dépôt. Les réglages sont lus dans `vercel.json` :
    - commande de construction : `npm run docs:build` ;
