@@ -4,8 +4,9 @@
   "description": "Site de documentation de Communalis (VitePress)",
   "type": "module",
   "scripts": {
-    "docs:dev": "vitepress dev docs",
-    "docs:build": "vitepress build docs",
+    "prepare-site": "node scripts/prepare-site.mjs",
+    "docs:dev": "node scripts/prepare-site.mjs && vitepress dev docs",
+    "docs:build": "node scripts/prepare-site.mjs && vitepress build docs",
     "docs:preview": "vitepress preview docs"
   },
   "devDependencies": {

@@ -1,4 +1,4 @@
-# Intégration — <Solution>
+# Intégration — [Solution]
 
 - **Équipe** :
 - **Propriétaire du corpus** :

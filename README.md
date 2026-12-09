@@ -18,8 +18,9 @@ Node.js 18 ou plus récent.
 ## Structure
 
 ```
+site/                    configuration (config.mts) et thème (theme/) du site
+scripts/prepare-site.mjs copie site/ dans docs/.vitepress/ avant chaque construction
 docs/
-├── .vitepress/          configuration (config.mts) et thème (theme/) : indispensable
 ├── index.md             page d'accueil
 ├── lire.md              guide de lecture
 ├── 01…14-*.md           dossier d'étude
@@ -35,7 +36,7 @@ docs/
 
 ## Déployer sur Vercel
 
-1. Pousser ce dépôt avec `git push` (pas par glisser-déposer sur github.com, qui ignore le dossier caché `docs/.vitepress/`).
+1. Pousser ce dépôt sur GitHub (ligne de commande, GitHub Desktop ou glisser-déposer : aucun dossier caché n'est nécessaire).
 2. Vercel › Add New › Project › importer le dépôt › Deploy. Les réglages sont dans `vercel.json`.
 
 ## Licence
