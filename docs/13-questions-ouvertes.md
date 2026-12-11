@@ -41,3 +41,13 @@ Ces points ne sont **pas** établis par les documents et conditionnent la suite.
 - [ ] Quelles solutions peuvent héberger le widget (web) ; Android (PLUS) et Bubble (Kiosk) passent par l'API ?
 - [ ] Qui détient et valide les géodonnées (points de collecte, lieux, conteneurs) pour le geo-RAG ?
 - [ ] Quel modèle de génération la machine cible permet-elle (impacte la latence promise) ?
+
+## Kiosk Kollectif (11 déc.)
+- [ ] Un `Tool` est-il un exemplaire physique ou un modèle en plusieurs exemplaires ? (décide de la table `WarehouseStock`)
+- [ ] Accord pour ne pas enregistrer `userId` dans `SearchLog` et arrondir la position (vie privée)
+- [ ] Qui rédige et valide les fiches de bonnes pratiques et de sécurité ?
+- [ ] Combien de semaines d'historique de réservations existent déjà ? (UC5 en dépend)
+
+## SCoPE (11 déc.)
+- [ ] Accès aux relevés réels des kits connectés (format, fréquence, passerelle) ou autorisation de simuler
+- [ ] Règles de points et conversion en WOE, écrites et datées

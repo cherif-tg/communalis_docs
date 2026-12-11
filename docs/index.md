@@ -15,8 +15,8 @@ hero:
       text: Lire l'étude
       link: /lire
     - theme: alt
-      text: Cas d'usage
-      link: /cas-usage/
+      text: Les 4 solutions
+      link: /solutions/
     - theme: alt
       text: Faisabilité
       link: /faisabilite/
@@ -29,10 +29,10 @@ features:
     details: Ce qu'est une « IA de milieu », ce que possède déjà l'écosystème, et les contraintes qui s'imposent.
     link: /01-contexte-et-vision
     linkText: Dossier d'étude
-  - title: Cas d'usage PLUS et SysWoe
-    details: 18 cas étudiés, triés par valeur, données, faisabilité et risque, avec l'apport de l'IA et les garde-fous.
-    link: /cas-usage/
-    linkText: Voir les cas
+  - title: Communalis dans chaque solution
+    details: "Un onglet par solution (SysWoe, SCoPE, Kiosk Kollectif, PLUS) : cas d'usage, étude technique, intégration."
+    link: /solutions/
+    linkText: Voir les solutions
   - title: Faisabilité et étude technique
     details: Données, outils, méthode pas à pas, charge, critères d'acceptation et verdict pour chaque cas.
     link: /faisabilite/
@@ -53,8 +53,8 @@ features:
 
 <div class="home-band"><div class="inner">
   <div><div class="num">4</div><div class="lbl">solutions : SysWoe, SCoPE, Kiosk Kollectif, PLUS</div></div>
-  <div><div class="num">18</div><div class="lbl">cas d'usage étudiés pour PLUS et SysWoe</div></div>
-  <div><div class="num">2</div><div class="lbl">cas prototypés pendant le bootcamp</div></div>
+  <div><div class="num">28</div><div class="lbl">cas d'usage étudiés dans les quatre solutions</div></div>
+  <div><div class="num">4</div><div class="lbl">cas prototypés pendant le bootcamp, un par solution</div></div>
   <div><div class="num">0</div><div class="lbl">réponse sans source, décision automatique ou profil</div></div>
 </div></div>
 

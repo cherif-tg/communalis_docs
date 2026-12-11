@@ -1,10 +1,17 @@
-# Cas d'usage PLUS et SysWoe
+# Cas d'usage : méthode et vue transverse
 
-*Présentation du 5 décembre 2026, issue des notes de l'équipe PLUS (12 cas) et de l'étude du dépôt. Diaporama téléchargeable sur la page [Présentations](/ressources/presentations).*
+*Présentation du 5 décembre 2026 (PLUS et SysWoe), complétée le 11 décembre avec Kiosk Kollectif et SCoPE. Diaporama téléchargeable sur la page [Présentations](/ressources/presentations).*
 
-Cette partie détaille les cas d'utilisation de Communalis dans deux solutions HubCity : **PLUS** (réseau social culturel) et **SysWoe** (monnaie locale WOE). Pour chaque cas : description, apport de l'IA, outils, données, valeur, risques, déploiement et mode d'inférence. L'étude technique et la faisabilité de chacun sont dans la partie [Faisabilité](/faisabilite/).
+Cette page décrit la méthode commune et ce que Communalis est pour toutes les solutions. Les cas d'usage eux-mêmes sont détaillés dans l'onglet de chaque solution :
 
-## En une page
+| Solution | Cas étudiés | Cas prototypé au bootcamp (P0) | Détail |
+|---|---|---|---|
+| SysWoe | 6 | Assistant de la charte et de l'adhésion | [Cas d'usage SysWoe](/solutions/syswoe/cas-usage) |
+| SCoPE | 5 | Assistant de tri | [Cas d'usage SCoPE](/solutions/scope/cas-usage) |
+| Kiosk Kollectif | 5 | Chat et recherche de proximité | [Cas d'usage Kiosk](/solutions/kiosk/cas-usage) |
+| PLUS | 12 | Guide culturel conversationnel | [Cas d'usage PLUS](/solutions/plus/cas-usage) |
+
+## En une page (PLUS et SysWoe, 5 décembre)
 
 | Chiffre | Signification |
 |---|---|
@@ -64,8 +71,7 @@ Le widget n'est qu'un client de l'API : un seul chemin de sécurité pour toutes
 | **P2** | Moyen terme : données manquantes ou valeur à confirmer |
 | **Sous conditions** | Possible seulement si la communauté concernée le demande et en fixe les règles |
 
-## Les deux solutions
+## Suite
 
-- [PLUS : 12 cas d'usage](/cas-usage/plus)
-- [SysWoe : 6 cas d'usage](/cas-usage/syswoe)
+- Onglets par solution : [SysWoe](/solutions/syswoe/cas-usage) · [SCoPE](/solutions/scope/cas-usage) · [Kiosk Kollectif](/solutions/kiosk/cas-usage) · [PLUS](/solutions/plus/cas-usage)
 - [Mise en œuvre commune : outils, données, déploiement, gouvernance](/cas-usage/mise-en-oeuvre)

@@ -50,7 +50,7 @@ Prérequis communs : **identifiants partagés** (lieu, acteur, ressource), **glo
 6. Intégrer l'écran : appel `/v1/ask`, affichage de la réponse **et des sources**, bouton « signaler une erreur » (avec `trace_id`).
 7. Évaluer avec le jeu de questions ; seuil calibré.
 8. Tester avec 5 utilisateurs réels.
-9. Documenter (`docs/integrations/<solution>.md`, voir le modèle).
+9. Documenter (`docs/solutions/<solution>/integration.md`, voir le modèle `docs/solutions/_modele-integration.md`).
 10. Revue de gouvernance avant mise à disposition publique.
 
 ## 6. Exemples d'appel

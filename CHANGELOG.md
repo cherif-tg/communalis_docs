@@ -4,6 +4,9 @@ Format inspiré de *Keep a Changelog* ; versionnage sémantique.
 
 ## [Non publié]
 ### Ajouté
+- Onglets par solution dans la documentation (`docs/solutions/`) : vue d'ensemble, cas d'usage, étude technique et intégration pour SysWoe, SCoPE, Kiosk Kollectif et PLUS.
+- Kiosk Kollectif : 5 cas d'usage de l'équipe (UC1 à UC5), étude technique et modèle de données Prisma proposé.
+- SCoPE : cas d'usage S1 à S5 et étude technique de premier niveau.
 - Site de documentation VitePress (`docs/`), prêt pour Vercel (`package.json`, `vercel.json`) : dossier d'étude, cas d'usage PLUS et SysWoe, étude de faisabilité, préparation, ressources, glossaire.
 - Présentations « Cas d'usage PLUS et SysWoe » et « Étude de faisabilité et étude technique » (`docs/public/presentations/`).
 - Identité Communalis reprise du document et de l'affiche du bootcamp : symbole (« C » ouvert et point central), lockup, logotype affiche, jetons, polices embarquées (`docs/brand/`).

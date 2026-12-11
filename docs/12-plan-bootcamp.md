@@ -76,7 +76,7 @@ Calendrier officiel : 1er–22 décembre 2026. Aujourd'hui : 3 décembre. Les da
 ### Samedi 19/12 — Tests avec les habitants
 - [ ] 8–10 personnes par solution ; questions libres ; recueil des consentements.
 - [ ] Corrections **ciblées** seulement (pas de nouvelle fonctionnalité).
-- [ ] Documentation de la solution (`docs/integrations/<solution>.md`).
+- [ ] Documentation de la solution (`docs/solutions/<solution>/integration.md`).
 
 ### Lundi 21/12 — Préparation
 - [ ] Scénarios de démonstration, plan B (réponses pré-calculées, vidéo), répétition.

@@ -24,9 +24,10 @@ docs/
 ├── index.md             page d'accueil
 ├── lire.md              guide de lecture
 ├── 01…14-*.md           dossier d'étude
-├── cas-usage/           cas d'usage PLUS et SysWoe
-├── faisabilite/         étude de faisabilité et étude technique
-├── integrations/        une fiche par solution
+├── solutions/           un onglet par solution : syswoe/, scope/, kiosk/, plus/
+│                        (vue d'ensemble, cas d'usage, étude technique, intégration)
+├── cas-usage/           méthode et vue transverse des cas d'usage
+├── faisabilite/         synthèse de faisabilité, socle commun, plan d'exécution
 ├── adr/                 décisions d'architecture
 ├── brand/               identité visuelle (logos SVG, jetons)
 ├── preparation/         guide de préparation, collecte des données

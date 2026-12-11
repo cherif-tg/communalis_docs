@@ -1,6 +1,8 @@
 # Étude de faisabilité et étude technique
 
-*8 décembre 2026. Prolonge la partie [Cas d'usage](/cas-usage/). Diaporama téléchargeable sur la page [Présentations](/ressources/presentations).*
+*8 décembre 2026 (PLUS et SysWoe), complétée le 11 décembre avec Kiosk Kollectif et SCoPE. Prolonge la partie [Cas d'usage](/cas-usage/). Diaporama téléchargeable sur la page [Présentations](/ressources/presentations).*
+
+Cette page porte la méthode, le socle commun et la synthèse. L'étude technique de chaque cas est dans l'onglet de sa solution : [SysWoe](/solutions/syswoe/etude-technique) · [SCoPE](/solutions/scope/etude-technique) · [Kiosk Kollectif](/solutions/kiosk/etude-technique) · [PLUS](/solutions/plus/etude-technique).
 
 Chaque cas d'usage est-il réalisable, avec quelles données, quels outils, quelle méthode, en combien de temps, et à quelles conditions ?
 
@@ -17,26 +19,43 @@ Chaque cas d'usage est-il réalisable, avec quelles données, quels outils, quel
 
 Le niveau de détail suit la priorité : les deux cas P0 sont décrits complètement (données, outils, méthode, faisabilité), les P1 en deux parties, les autres en une fiche.
 
-## Synthèse : verdict des 12 unités de travail
+## Synthèse PLUS et SysWoe : verdict des 12 unités de travail
 
 Les 18 cas sont regroupés en 12 unités quand ils partagent données et outils (le cas 5 de PLUS et Y6 de SysWoe ne font qu'un). J-P = jours-personne estimés.
 
 | Unité de travail | Solution | Prio. | Données | Technique | J-P | Verdict |
 |---|---|---|---|---|---|---|
-| [Guide culturel (cas 1 + 2)](/faisabilite/plus#guide-culturel) | PLUS | P0 | Moyenne | Élevée | 8,5 | **Faisable au bootcamp** |
-| [Assistant de la charte (Y1)](/faisabilite/syswoe#assistant-de-la-charte) | SysWoe | P0 | Moyenne | Élevée | 7 | **Faisable au bootcamp** |
-| [Intempéries (cas 6 + 9)](/faisabilite/plus#intemperies) | PLUS | P1 | Moyenne | Élevée | 6 | Faisable en pilote |
-| [Assistant des créateurs (cas 7, 8, 12)](/faisabilite/plus#assistant-des-createurs) | PLUS | P1 | Moyenne | Moyenne | 7 | Faisable en pilote |
-| [Circulation du WOE (Y2 + Y5)](/faisabilite/syswoe#circulation-du-woe) | SysWoe | P1 | Faible | Élevée | 8 | Pilote, données à créer |
-| [Payer en WOE (cas 5 et Y6)](/faisabilite/plus#payer-en-woe) | Les deux | P1 | Moyenne | Élevée | 3 | Dépend de SysWoe |
-| [Histoire des objets (cas 3)](/faisabilite/plus#histoire-des-objets) | PLUS | P1 | Faible | Élevée | 3 | Bloqué par les données |
-| [Tableau de bord économie locale (Y4)](/faisabilite/syswoe#tableau-de-bord) | SysWoe | P2 | Moyenne | Élevée | 5 | Après accord de gouvernance |
-| [Idées rentables (cas 10)](/faisabilite/plus#idees-rentables) | PLUS | P2 | Faible | Moyenne | 8 | Bloqué par les données |
-| [Nouveaux profils (cas 4)](/faisabilite/plus#nouveaux-profils) | PLUS | S.C. | Moyenne | Élevée | 2 | Dépend d'une décision |
-| [Contrôle des usages (cas 11)](/faisabilite/plus#controle-des-usages) | PLUS | S.C. | Moyenne | Élevée | 3 | Dépend d'une décision |
-| [Alertes d'anomalies (Y3)](/faisabilite/syswoe#alertes-d-anomalies) | SysWoe | S.C. | Faible | Moyenne | 6 | Dépend d'une décision |
+| [Guide culturel (cas 1 + 2)](/solutions/plus/etude-technique#guide-culturel) | PLUS | P0 | Moyenne | Élevée | 8,5 | **Faisable au bootcamp** |
+| [Assistant de la charte (Y1)](/solutions/syswoe/etude-technique#assistant-de-la-charte) | SysWoe | P0 | Moyenne | Élevée | 7 | **Faisable au bootcamp** |
+| [Intempéries (cas 6 + 9)](/solutions/plus/etude-technique#intemperies) | PLUS | P1 | Moyenne | Élevée | 6 | Faisable en pilote |
+| [Assistant des créateurs (cas 7, 8, 12)](/solutions/plus/etude-technique#assistant-des-createurs) | PLUS | P1 | Moyenne | Moyenne | 7 | Faisable en pilote |
+| [Circulation du WOE (Y2 + Y5)](/solutions/syswoe/etude-technique#circulation-du-woe) | SysWoe | P1 | Faible | Élevée | 8 | Pilote, données à créer |
+| [Payer en WOE (cas 5 et Y6)](/solutions/plus/etude-technique#payer-en-woe) | Les deux | P1 | Moyenne | Élevée | 3 | Dépend de SysWoe |
+| [Histoire des objets (cas 3)](/solutions/plus/etude-technique#histoire-des-objets) | PLUS | P1 | Faible | Élevée | 3 | Bloqué par les données |
+| [Tableau de bord économie locale (Y4)](/solutions/syswoe/etude-technique#tableau-de-bord) | SysWoe | P2 | Moyenne | Élevée | 5 | Après accord de gouvernance |
+| [Idées rentables (cas 10)](/solutions/plus/etude-technique#idees-rentables) | PLUS | P2 | Faible | Moyenne | 8 | Bloqué par les données |
+| [Nouveaux profils (cas 4)](/solutions/plus/etude-technique#nouveaux-profils) | PLUS | S.C. | Moyenne | Élevée | 2 | Dépend d'une décision |
+| [Contrôle des usages (cas 11)](/solutions/plus/etude-technique#controle-des-usages) | PLUS | S.C. | Moyenne | Élevée | 3 | Dépend d'une décision |
+| [Alertes d'anomalies (Y3)](/solutions/syswoe/etude-technique#alertes-d-anomalies) | SysWoe | S.C. | Faible | Moyenne | 6 | Dépend d'une décision |
 
 Les deux P0 sont faisables pendant le bootcamp, à condition d'obtenir les données : l'export de la base PLUS et les règles écrites de SysWoe. Les charges sont des estimations à affiner en équipe.
+
+## Synthèse Kiosk Kollectif et SCoPE
+
+| Unité de travail | Solution | Prio. | Données | Technique | J-P | Verdict |
+|---|---|---|---|---|---|---|
+| [UC1 · Chat et recherche de proximité](/solutions/kiosk/etude-technique#uc1) | Kiosk | P0 | Moyenne | Élevée | 7 | **Faisable au bootcamp** |
+| [S1 · Assistant de tri](/solutions/scope/etude-technique#s1) | SCoPE | P0 | Moyenne | Élevée | 6 | **Faisable au bootcamp** |
+| [UC2 · Recherche visuelle](/solutions/kiosk/etude-technique#uc2) | Kiosk | P1 | Moyenne | Élevée | 4 | Faisable en pilote |
+| [UC3 · Fiche déposant](/solutions/kiosk/etude-technique#uc3) | Kiosk | P1 | Élevée | Moyenne | 5 | Faisable en pilote |
+| [UC4 · Analyse territoriale](/solutions/kiosk/etude-technique#uc4) | Kiosk | P1 | Faible | Élevée | 5 | Après 1 à 3 mois de journal |
+| [S4 · État des kits par quartier](/solutions/scope/etude-technique#s4) | SCoPE | P1 | Faible | Élevée | 4 | Démo simulée ; réel en pilote |
+| [S3 · Anomalies des capteurs](/solutions/scope/etude-technique#s3) | SCoPE | P1 | Faible | Moyenne | 4 | Après 1 mois de relevés |
+| [S2 · Prévision de remplissage](/solutions/scope/etude-technique#s2) | SCoPE | P1 | Faible | Moyenne | 6 | Après 2 à 3 mois de relevés |
+| [UC5 · Prévision de la demande](/solutions/kiosk/etude-technique#uc5) | Kiosk | P2 | Faible | Moyenne | 7 | Bloqué : historique et stock |
+| [S5 · Poids et revenus par zone](/solutions/scope/etude-technique#s5) | SCoPE | P2 | Moyenne | Élevée | 4 | Moyen terme |
+
+Les plans de charge et d'exécution du bootcamp ([Plan d'exécution](/faisabilite/execution)) portent sur l'équipe 2 (PLUS) et ses deux P0 ; les équipes Kiosk et SCoPE planifient leurs propres cas.
 
 ## Hypothèses et contraintes
 
@@ -118,6 +137,5 @@ Pour les quatre premières dimensions, « Élevée » est favorable. Pour le ris
 
 ## Suite de l'étude
 
-- [PLUS : faisabilité cas par cas](/faisabilite/plus)
-- [SysWoe : faisabilité cas par cas](/faisabilite/syswoe)
+- Études techniques par solution : [SysWoe](/solutions/syswoe/etude-technique) · [SCoPE](/solutions/scope/etude-technique) · [Kiosk Kollectif](/solutions/kiosk/etude-technique) · [PLUS](/solutions/plus/etude-technique)
 - [Plan d'exécution : évaluation, charge, ressources, risques, verdict](/faisabilite/execution)
